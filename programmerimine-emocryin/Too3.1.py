@@ -113,84 +113,38 @@ while True:
     print("\nTee valik: ")
 
     print("1. naturaalarvud 100-st kuni 1000-ni.(13.)")
-    print("2. Leia arvude 100 kuni 200 summa, mis on 17-ga jaguvad.(22.)")
-    print("3. Kirjutage programm, mis väljastab veeruna read spetsialses vormis:(16.)")
-    print("4. Antud on naturaalarv N.Leia, mitu naturaalarvu, mis ei ületa N, ei jagu ühegagi arvudest 2, 3 või 5.(25.)")
-    print("5. Spongi Bob praeb kotlette 🍔")
-    print("0. välju")
-
-
+    print("2. Kirjuta programm, mis väljastab 10 rida, igal real arvud 0-st kuni 9-ni.(15.)")
+    print("3. Kirjutage programm, mis väljastab veeruna kasutaja määratud arvu korrutustabeli järgmises vormis(17.)")
+    print("4. Kaks kahekohalist arvu, mis on kirjutatud üksteise järel, moodustavad neljakohalise arvu, mis jagub nende korrutisega. Leia need arvud.(26.)")
+    print("5. Spongi Bob praeb kotlette 🍔(31.)")
+    
     valik=input("Vali tegevus: ")
     if valik == "0":
         break
 
 
-    elif valik == "1":
-        #1.(13.) Leia kõik naturaalarvud 100-st kuni 1000-ni, mis on 7-ga jaguvad.
-        # Arvuta ka nende arv ja summa.
-        kogus = 0
-        summa = 0
+# 1️. Sisestatakse 15 arvu.
+# Määrata, mitu neist on täisarvud.
 
-        for i in range(100, 1001):
-            if i % 7 == 0:
-                print(i)
-                kogus += 1
-                summa += i
+for i in range(15):
+    try:
+        arv=float(input(f"{i+1}. arv: "))
+        if arv.is_integer():
+            print(f"{arv} on täisarv. ")
+    except ValueError:
+            print("Palun sisestage arv.")
 
-        print("7-ga jaguvate arvude arv:", kogus)
-        print("Nende arvude summa:", summa)
+# #while kasutades
+i = 0
+while i < 15:
+    try:
+        arv=float(input(f"{i+1}. arv: "))
+        if arv.is_integer():
+            print(f"{arv} on täisarv. ")
+    except ValueError:
+            print("Palun sisestage arv.")
 
-
-    elif valik == "2":
-#2.(22.)   Leia arvude 100 kuni 200 summa, mis on 17-ga jaguvad.
-        kogus = 0
-        summa = 0
-
-        for i in range(100, 201):
-            if i % 17 == 0:
-                print(i)
-                kogus += 1
-        print("17-ga jaguvate arvude arv:", kogus)
-                
+# 2. Kirjuta programm, mis väljastab 10 rida, igal real arvud 0-st kuni 9-ni.
 
 
-    elif valik == "3":
-        #3.(16.) Kirjutage programm, mis väljastab veeruna read järgmises vormis:
-        # 1 0 0 0 0 0 0 0 0
-        # 0 2 0 0 0 0 0 0 0
-        # 0 0 3 0 0 0 0 0 0
-        # 0 0 0 4 0 0 0 0 0
-        # 0 0 0 0 5 0 0 0 0
-        # 0 0 0 0 0 6 0 0 0
-        # 0 0 0 0 0 0 7 0 0
-        # 0 0 0 0 0 0 0 8 0
-        # 0 0 0 0 0 0 0 0 9
-        for rida in range(1, 10):
-            for veerg in range(1, 10):
-                if rida == veerg:
-                    print(rida, end=" ")
-                else:
-                    print(0, end=" ")
-            print()
-
-
-    elif valik == "4":
-        #4.(25.) Antud on naturaalarv N. Leia, mitu naturaalarvu, mis ei ületa N, ei jagu ühegagi arvudest 2, 3 või 5.
-        n = int(input("Sisesta naturaalarv N: "))
-        kogus = 0
-
-        for i in range(1, n + 1):
-            if not (i % 2 == 0 or i % 3 == 0 or i % 5 == 0):
-                kogus += 1
-
-        print("Sobivate arvude kogus:", kogus)
-            
-    elif valik == "5":
-        K = int(input("Mitu kotletti on (K): "))
-        M = int(input("Mitu kotletti mahub pannile (M): "))
-        tais_pannid = K // M
-        jaak = K % M
-        print(f"Täis pannitäisi: {tais_pannid}")
-        print(f"Viimasele pannile jääb: {jaak}")
-    else:
-        print("Vale Valik!")
+    
